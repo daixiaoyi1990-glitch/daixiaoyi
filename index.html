@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xiaoyi Dai</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body { height: 100%; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fff;
+            color: #000;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+        }
+        
+        header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+        
+        nav {
+            margin-left: auto;
+            display: flex;
+            gap: 50px;
+        }
+        
+        nav a {
+            font-size: 13px;
+            text-decoration: none;
+            color: #666;
+            transition: color 0.3s;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        
+        nav a:hover,
+        nav a.active {
+            color: #000;
+        }
+        
+        /* Main */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 80px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: none;
+        }
+        
+        .about-section.active {
+            display: block;
+        }
+        
+        .about-section h2 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+        
+        .about-section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            display: none;
+            padding: 80px 60px;
+        }
+        
+        .gallery-section.active {
+            display: block;
+        }
+        
+        .gallery-section h2 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        
+        .gallery-item {
+            cursor: pointer;
+        }
+        
+        .gallery-item-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: #f5f5f5;
+            margin-bottom: 20px;
+        }
+        
+        .gallery-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover .gallery-item-image img {
+            transform: scale(1.08);
+        }
+        
+        .gallery-item-title {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+        
+        .gallery-item-count {
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+        
+        /* Detail Page */
+        .detail-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .detail-page.active {
+            display: block;
+        }
+        
+        .detail-header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2001;
+        }
+        
+        .detail-header h2 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .detail-close {
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .detail-close:hover {
+            color: #000;
+        }
+        
+        .detail-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            padding: 60px;
+        }
+        
+        .detail-gallery img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #f5f5f5;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .detail-gallery img:hover {
+            transform: scale(1.02);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 100px 60px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 30px;
+            }
+            
+            header h1 {
+                font-size: 16px;
+            }
+            
+            nav {
+                gap: 30px;
+            }
+            
+            nav a {
+                font-size: 12px;
+            }
+            
+            main {
+                margin-top: 70px;
+            }
+            
+            .about-section,
+            .gallery-section {
+                padding: 40px 30px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 30px;
+            }
+            
+            .detail-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>XIAOYI DAI</h1>
+        <nav>
+            <a class="nav-link active" data-category="about">ABOUT</a>
+            <a class="nav-link" data-category="album_covers">ALBUM COVERS</a>
+            <a class="nav-link" data-category="film_posters">FILM POSTERS</a>
+            <a class="nav-link" data-category="advertising">ADVERTISING</a>
+            <a class="nav-link" data-category="magazines">MAGAZINES</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section class="about-section active" id="about">
+            <h2>About</h2>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="margin-bottom: 80px;">
+                    <img src="/about-artists.jpg" alt="Photographed Artists" style="width: 100%; height: auto; margin-bottom: 40px;">
+                    <p style="font-size: 14px; color: #666; line-height: 1.8;">
+                        <strong>International Artists:</strong> Burna Boy (NG), Gunna (USA), Migos (USA), Lil Skies (USA), Shay (FR), Lefa (FR)<br><br>
+                        <strong>Chinese Artists:</strong> Jackson Wang (CN), G.E.M. (CN), Mao Buyi (CN), Kelly Yu (CN), Higher Brothers (CN), Digi Ghetto (CN), GAI (CN), VAVA (CN)
+                    </p>
+                </div>
+                
+                <div>
+                    <img src="/about-album-cover.jpg" alt="Album Cover Projects" style="width: 100%; height: auto;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Sections -->
+        <section class="gallery-section" id="album_covers">
+            <h2>Album Covers</h2>
+            <div class="gallery-grid" id="album_covers-grid"></div>
+        </section>
+
+        <section class="gallery-section" id="film_posters">
+            <h2>Film Posters</h2>
+            <div class="gallery-grid" id="film_posters-grid"></div>
+        </section>
+
+        <section class="gallery-section" id="advertising">
+            <h2>Advertising</h2>
+            <div class="gallery-grid" id="advertising-grid"></div>
+        </section>
+
+        <section class="gallery-section" id="magazines">
+            <h2>Magazines</h2>
+            <div class="gallery-grid" id="magazines-grid"></div>
+        </section>
+    </main>
+
+    <!-- Detail Page -->
+    <div class="detail-page" id="detailPage">
+        <div class="detail-header">
+            <h2 id="detailTitle"></h2>
+            <span class="detail-close" onclick="closeDetail()">✕</span>
+        </div>
+        <div class="detail-gallery" id="detailGallery"></div>
+    </div>
+
+    <script>
+        let currentCategory = 'about';
+        let currentAlbum = null;
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = link.dataset.category;
+                switchCategory(category);
+            });
+        });
+
+        function switchCategory(category) {
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+
+            // Update sections
+            document.querySelectorAll('.about-section, .gallery-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(category).classList.add('active');
+
+            currentCategory = category;
+
+            // Load gallery if needed
+            if (category !== 'about') {
+                loadGallery(category);
+            }
+        }
+
+        async function loadGallery(categoryId) {
+            const gridId = `${categoryId}-grid`;
+            const grid = document.getElementById(gridId);
+
+            if (grid.children.length > 0) return; // Already loaded
+
+            try {
+                const response = await fetch(`/api/category/${categoryId}?pageSize=100`);
+                const data = await response.json();
+                const albums = data.albums;
+
+                // Sort by date (extract from folder name)
+                albums.sort((a, b) => {
+                    const dateA = extractDate(a.folder);
+                    const dateB = extractDate(b.folder);
+                    return dateB - dateA; // Newest first
+                });
+
+                grid.innerHTML = '';
+
+                albums.forEach(album => {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    item.onclick = () => openDetail(album);
+
+                    const cleanName = album.name;
+                    const coverPath = album.cover || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3C/svg%3E';
+
+                    item.innerHTML = `
+                        <div class="gallery-item-image">
+                            <img src="${coverPath}" alt="${cleanName}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3C/svg%3E'">
+                        </div>
+                        <div class="gallery-item-title">${cleanName}</div>
+                        <div class="gallery-item-count">${album.photoCount} photos</div>
+                    `;
+                    grid.appendChild(item);
+                });
+            } catch (error) {
+                console.error('Error loading gallery:', error);
+            }
+        }
+
+        function extractDate(folderName) {
+            // Match both English and Chinese parentheses
+            const match = folderName.match(/[（(](\d{4})\.(\d{1,2})\.(\d{1,2})[）)]/);
+            if (match) {
+                return new Date(match[1], match[2] - 1, match[3]).getTime();
+            }
+            return 0;
+        }
+
+        async function openDetail(album) {
+            currentAlbum = album;
+            document.getElementById('detailTitle').textContent = album.name;
+
+            const detailGallery = document.getElementById('detailGallery');
+            detailGallery.innerHTML = '<div class="loading">Loading...</div>';
+
+            try {
+                const response = await fetch(`/api/category/${currentCategory}/album/${encodeURIComponent(album.folder)}`);
+                const photos = await response.json();
+
+                detailGallery.innerHTML = '';
+
+                photos.forEach(photo => {
+                    const img = document.createElement('img');
+                    img.src = photo.path;
+                    img.alt = photo.name;
+                    detailGallery.appendChild(img);
+                });
+
+                if (photos.length === 0) {
+                    detailGallery.innerHTML = '<div class="loading">No photos</div>';
+                }
+            } catch (error) {
+                console.error('Error loading photos:', error);
+                detailGallery.innerHTML = '<div class="loading">Error loading photos</div>';
+            }
+
+            document.getElementById('detailPage').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetail() {
+            document.getElementById('detailPage').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Load first gallery on page load
+        window.addEventListener('load', () => {
+            loadGallery('album_covers');
+        });
+    </script>
+</body>
+</html>
